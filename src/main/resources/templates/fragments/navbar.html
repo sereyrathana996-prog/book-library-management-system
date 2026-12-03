@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar(activePage)" class="navbar navbar-expand-lg navbar-dark sticky-top lib-navbar">
+    <div class="container">
+        <!-- Brand Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
+            <span class="lib-brand-icon" aria-hidden="true">
+                <i class="bi bi-book-half"></i>
+            </span>
+            <span class="d-flex flex-column lh-sm">
+                <span class="lib-brand-title">Book Library</span>
+                <span class="lib-brand-subtitle">Management System</span>
+            </span>
+        </a>
+
+        <!-- Mobile Toggler -->
+        <button class="navbar-toggler border-0 shadow-none" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav mx-auto align-items-lg-center gap-1 gap-lg-2 my-3 my-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link lib-nav-link"
+                       th:classappend="${activePage == 'home'} ? ' active' : ''"
+                       th:href="@{/}">
+                        <i class="bi bi-house-door-fill me-1"></i> Home
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link lib-nav-link dropdown-toggle"
+                       th:classappend="${activePage == 'books'} ? ' active' : ''"
+                       href="#features" id="booksDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-book me-1"></i> Books
+                    </a>
+                    <ul class="dropdown-menu lib-dropdown-menu" aria-labelledby="booksDropdown">
+                        <li>
+                            <a class="dropdown-item" href="#features" data-coming-soon="Books Catalog">
+                                <i class="bi bi-journals me-2 text-primary"></i>Browse All Books
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#features" data-coming-soon="Add New Book">
+                                <i class="bi bi-plus-circle me-2 text-primary"></i>Add New Book
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#features" data-coming-soon="Borrowing Records">
+                                <i class="bi bi-arrow-left-right me-2 text-primary"></i>Borrow &amp; Return
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link lib-nav-link"
+                       th:classappend="${activePage == 'categories'} ? ' active' : ''"
+                       href="#features" data-coming-soon="Categories">
+                        <i class="bi bi-grid-fill me-1"></i> Categories
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link lib-nav-link"
+                       th:classappend="${activePage == 'members'} ? ' active' : ''"
+                       href="#features" data-coming-soon="Members">
+                        <i class="bi bi-people-fill me-1"></i> Members
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link lib-nav-link" href="#about">
+                        <i class="bi bi-info-circle me-1"></i> About
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Right Actions: Theme Toggle & Login -->
+            <div class="d-flex align-items-center gap-2 pb-2 pb-lg-0">
+                <button type="button" id="themeToggleBtn"
+                        class="btn lib-icon-btn"
+                        title="Toggle color theme"
+                        aria-label="Toggle color theme">
+                    <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
+                </button>
+                <span class="lib-nav-divider d-none d-lg-inline-block" aria-hidden="true"></span>
+                <a href="#login" class="btn lib-btn-primary rounded-pill px-4" data-coming-soon="Login">
+                    <i class="bi bi-person-fill me-1"></i> Login
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

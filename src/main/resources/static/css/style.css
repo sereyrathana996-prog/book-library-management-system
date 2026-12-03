@@ -1,0 +1,444 @@
+/* ==========================================================================
+   Book Library Management System - Stylesheet
+   ========================================================================== */
+
+:root {
+    --lib-primary: #14243D;
+    --lib-primary-light: #1D3254;
+    --lib-secondary: #2878F0;
+    --lib-secondary-hover: #1D64D2;
+    --lib-bg: #F5F7FC;
+    --lib-surface: #FFFFFF;
+    --lib-surface-subtle: #F0F4FB;
+    --lib-text: #14243D;
+    --lib-muted: #5C6B82;
+    --lib-border: rgba(20, 36, 61, 0.08);
+    --lib-shadow: 0 8px 24px rgba(20, 36, 61, 0.06);
+    --lib-shadow-hover: 0 14px 32px rgba(20, 36, 61, 0.11);
+}
+
+[data-theme="dark"] {
+    --lib-bg: #0D1626;
+    --lib-surface: #14243D;
+    --lib-surface-subtle: #1B2E4B;
+    --lib-text: #F1F5F9;
+    --lib-muted: #A9B8CF;
+    --lib-border: rgba(255, 255, 255, 0.09);
+    --lib-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --lib-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.38);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--lib-bg);
+    color: var(--lib-text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   1. Navbar
+   -------------------------------------------------------------------------- */
+.lib-navbar {
+    background-color: var(--lib-primary);
+    box-shadow: 0 2px 12px rgba(10, 18, 32, 0.22);
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.lib-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--lib-secondary);
+    line-height: 1;
+}
+
+.lib-brand-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+}
+
+.lib-brand-subtitle {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.lib-nav-link {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 0.48rem 0.95rem !important;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lib-nav-link:hover,
+.lib-nav-link:focus {
+    color: #FFFFFF !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.lib-nav-link.active {
+    color: #FFFFFF !important;
+    background-color: var(--lib-secondary);
+    box-shadow: 0 4px 12px rgba(40, 120, 240, 0.35);
+}
+
+.lib-dropdown-menu {
+    border: 1px solid var(--lib-border);
+    border-radius: 12px;
+    padding: 0.45rem;
+    box-shadow: 0 12px 28px rgba(20, 36, 61, 0.16);
+    background-color: var(--lib-surface);
+}
+
+.lib-dropdown-menu .dropdown-item {
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.9rem;
+    color: var(--lib-text);
+}
+
+.lib-dropdown-menu .dropdown-item:hover {
+    background-color: var(--lib-surface-subtle);
+    color: var(--lib-secondary);
+}
+
+.lib-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FBBF24;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lib-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #FDE68A;
+    transform: translateY(-1px);
+}
+
+.lib-nav-divider {
+    width: 1px;
+    height: 22px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.lib-btn-primary {
+    background-color: var(--lib-secondary);
+    border-color: var(--lib-secondary);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.94rem;
+    box-shadow: 0 6px 16px rgba(40, 120, 240, 0.35);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lib-btn-primary:hover,
+.lib-btn-primary:focus {
+    background-color: var(--lib-secondary-hover);
+    border-color: var(--lib-secondary-hover);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(40, 120, 240, 0.42);
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero Section
+   -------------------------------------------------------------------------- */
+.lib-hero {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: 4.25rem 0;
+    background-color: var(--lib-primary);
+    background-image: url('/images/hero-library.jpg');
+    background-size: cover;
+    background-position: center right;
+    overflow: hidden;
+}
+
+.lib-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(20, 36, 61, 0.95) 0%,
+        rgba(20, 36, 61, 0.84) 38%,
+        rgba(20, 36, 61, 0.42) 65%,
+        rgba(20, 36, 61, 0.12) 100%
+    );
+    z-index: 1;
+}
+
+.lib-hero-eyebrow {
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+}
+
+.lib-hero-title {
+    font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.lib-text-accent {
+    color: #3B82F6;
+}
+
+.lib-hero-subtitle {
+    font-size: clamp(1rem, 1.5vw, 1.18rem);
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 400;
+}
+
+.lib-hero-accent-bar {
+    width: 82px;
+    height: 3px;
+    border-radius: 999px;
+    background-color: var(--lib-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Features Section
+   -------------------------------------------------------------------------- */
+.lib-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+}
+
+.lib-section-heading h2 {
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    color: var(--lib-text);
+}
+
+.lib-heading-line {
+    width: 72px;
+    height: 2px;
+    background-color: rgba(40, 120, 240, 0.25);
+    border-radius: 999px;
+}
+
+.lib-section-subtitle {
+    color: var(--lib-muted);
+    font-size: 0.96rem;
+}
+
+.lib-feature-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.35rem 1.25rem;
+    background-color: var(--lib-surface);
+    border: 1px solid var(--lib-border);
+    border-radius: 14px;
+    box-shadow: var(--lib-shadow);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.lib-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--lib-shadow-hover);
+    border-color: rgba(40, 120, 240, 0.28);
+}
+
+.lib-feature-icon {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #FFFFFF;
+}
+
+.lib-icon-blue {
+    background: linear-gradient(135deg, #2878F0, #1D64D2);
+    box-shadow: 0 6px 14px rgba(40, 120, 240, 0.28);
+}
+
+.lib-icon-green {
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    box-shadow: 0 6px 14px rgba(22, 163, 74, 0.26);
+}
+
+.lib-icon-amber {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    box-shadow: 0 6px 14px rgba(245, 158, 11, 0.26);
+}
+
+.lib-icon-purple {
+    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+    box-shadow: 0 6px 14px rgba(139, 92, 246, 0.26);
+}
+
+.lib-feature-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--lib-text);
+    margin-bottom: 0.25rem;
+}
+
+.lib-feature-desc {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--lib-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. About Section
+   -------------------------------------------------------------------------- */
+.lib-about-card {
+    background-color: var(--lib-surface);
+    border: 1px solid var(--lib-border);
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: var(--lib-shadow);
+}
+
+.lib-about-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--lib-secondary);
+    background-color: rgba(40, 120, 240, 0.1);
+}
+
+.lib-about-title {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    color: var(--lib-text);
+}
+
+.lib-about-text {
+    color: var(--lib-muted);
+    font-size: 0.96rem;
+    line-height: 1.7;
+}
+
+.lib-about-highlight {
+    background-color: var(--lib-surface-subtle);
+    border: 1px solid var(--lib-border);
+    border-radius: 12px;
+    padding: 1rem;
+    height: 100%;
+    color: var(--lib-text);
+}
+
+.lib-about-highlight i {
+    font-size: 1.3rem;
+    color: var(--lib-secondary);
+}
+
+.lib-about-highlight small {
+    display: block;
+    color: var(--lib-muted);
+    margin-top: 0.15rem;
+    line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   5. Footer & Toast
+   -------------------------------------------------------------------------- */
+.lib-footer {
+    background-color: var(--lib-primary);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.lib-footer-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    color: var(--lib-secondary);
+}
+
+.lib-footer-meta {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.lib-social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lib-social-btn:hover {
+    background-color: var(--lib-secondary);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.lib-toast {
+    background-color: var(--lib-surface);
+    color: var(--lib-text);
+    box-shadow: var(--lib-shadow-hover);
+    border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Refinements (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .lib-hero {
+        min-height: 390px;
+        background-position: center center;
+    }
+
+    .lib-hero-overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(20, 36, 61, 0.88) 0%,
+            rgba(20, 36, 61, 0.78) 100%
+        );
+    }
+
+    .lib-nav-link {
+        border-radius: 10px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .lib-hero {
+        min-height: 340px;
+        padding: 3rem 0;
+    }
+
+    .lib-heading-line {
+        width: 36px;
+    }
+
+    .lib-about-card {
+        padding: 1.5rem;
+    }
+}

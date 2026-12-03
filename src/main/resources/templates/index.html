@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Library Management System</title>
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- 1. Navbar -->
+<div th:replace="~{fragments/navbar :: navbar(${activePage})}"></div>
+
+<main class="flex-grow-1">
+    <!-- 2. Hero Section -->
+    <section class="lib-hero">
+        <div class="lib-hero-overlay"></div>
+        <div class="container position-relative z-2">
+            <div class="row align-items-center">
+                <div class="col-lg-7 col-md-9">
+                    <p class="lib-hero-eyebrow mb-1">Welcome to</p>
+                    <h1 class="lib-hero-title mb-3">
+                        <span class="lib-text-accent d-block">Book Library</span>
+                        <span class="text-white d-block">Management System</span>
+                    </h1>
+                    <p class="lib-hero-subtitle mb-3">
+                        Read more, Learn more, Grow more...
+                    </p>
+                    <div class="lib-hero-accent-bar mb-4"></div>
+                    <a href="#features" class="btn lib-btn-primary btn-lg rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-book-fill"></i>
+                        <span>Explore Books</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Features Section -->
+    <section id="features" class="lib-section py-5">
+        <div class="container py-2">
+            <div class="text-center mb-5">
+                <div class="lib-section-heading">
+                    <span class="lib-heading-line"></span>
+                    <h2 class="fw-bold mb-0">Our Features</h2>
+                    <span class="lib-heading-line"></span>
+                </div>
+                <p class="lib-section-subtitle mt-2 mb-0">
+                    Everything you need for a great library experience
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Feature 1: Book -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="lib-feature-card h-100">
+                        <div class="lib-feature-icon lib-icon-blue">
+                            <i class="bi bi-book-fill"></i>
+                        </div>
+                        <div class="lib-feature-body">
+                            <h3 class="lib-feature-title">Manage Books</h3>
+                            <p class="lib-feature-desc mb-0">
+                                Add, update and organize books in the library catalog.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Category -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="lib-feature-card h-100">
+                        <div class="lib-feature-icon lib-icon-green">
+                            <i class="bi bi-grid-fill"></i>
+                        </div>
+                        <div class="lib-feature-body">
+                            <h3 class="lib-feature-title">Browse Categories</h3>
+                            <p class="lib-feature-desc mb-0">
+                                Explore books neatly grouped by subjects and genres.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Member -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="lib-feature-card h-100">
+                        <div class="lib-feature-icon lib-icon-amber">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div class="lib-feature-body">
+                            <h3 class="lib-feature-title">Member Management</h3>
+                            <p class="lib-feature-desc mb-0">
+                                Register and manage library members easily.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Borrowing -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="lib-feature-card h-100">
+                        <div class="lib-feature-icon lib-icon-purple">
+                            <i class="bi bi-calendar2-check-fill"></i>
+                        </div>
+                        <div class="lib-feature-body">
+                            <h3 class="lib-feature-title">Track Borrowing</h3>
+                            <p class="lib-feature-desc mb-0">
+                                Keep track of borrowed, due and returned books.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. About Section -->
+    <section id="about" class="lib-about-section pb-5">
+        <div class="container">
+            <div class="lib-about-card">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <span class="lib-about-badge mb-3">
+                            <i class="bi bi-info-circle-fill me-1"></i> About the System
+                        </span>
+                        <h2 class="lib-about-title fw-bold mb-3">
+                            A Smarter Way to Organize &amp; Run Your Library
+                        </h2>
+                        <p class="lib-about-text mb-0">
+                            The <strong>Book Library Management System</strong> is a modern web application designed
+                            to simplify daily library operations. It brings book cataloging, category organization,
+                            member registration, and borrowing records together in one clean, reliable platform
+                            for librarians and readers alike.
+                        </p>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="lib-about-highlight">
+                                    <i class="bi bi-collection-fill"></i>
+                                    <div class="fw-semibold mt-2">Organized Catalog</div>
+                                    <small>Fast search &amp; structured categories</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="lib-about-highlight">
+                                    <i class="bi bi-clock-history"></i>
+                                    <div class="fw-semibold mt-2">Loan Tracking</div>
+                                    <small>Clear borrow &amp; return history</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="lib-about-highlight">
+                                    <i class="bi bi-person-badge-fill"></i>
+                                    <div class="fw-semibold mt-2">Member Profiles</div>
+                                    <small>Simple reader record management</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="lib-about-highlight">
+                                    <i class="bi bi-laptop"></i>
+                                    <div class="fw-semibold mt-2">Responsive UI</div>
+                                    <small>Works on desktop, tablet &amp; mobile</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Non-intrusive notification toast for upcoming feature links -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="comingSoonToast" class="toast align-items-center lib-toast border-0" role="alert" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body d-flex align-items-center gap-2">
+                <i class="bi bi-info-circle-fill text-primary"></i>
+                <span id="comingSoonToastMessage">This module is coming soon.</span>
+            </div>
+            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<!-- 5. Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
