@@ -52,7 +52,7 @@ function initComingSoonLinks() {
         link.addEventListener('click', (event) => {
             const label = link.getAttribute('data-coming-soon') || 'This module';
             const href = link.getAttribute('href');
-            if (href === '#login') {
+            if (href && href.startsWith('#') && href !== '#features') {
                 event.preventDefault();
             }
             toastMsgEl.textContent = `${label} page will be added in the next feature step.`;

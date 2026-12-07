@@ -442,3 +442,214 @@ body {
         padding: 1.5rem;
     }
 }
+
+
+/* --------------------------------------------------------------------------
+   6. Category / Admin Workspace Layout (Simple & Clean)
+   -------------------------------------------------------------------------- */
+.lib-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.lib-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background-color: var(--lib-primary) !important;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lib-sidebar-header {
+    display: flex;
+    align-items: center;
+    padding: 1.15rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lib-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.15rem 0.9rem;
+}
+
+.lib-side-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.95rem;
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lib-side-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+.lib-side-link.active {
+    background-color: var(--lib-secondary);
+    color: #FFFFFF;
+}
+
+.lib-sidebar-footer {
+    padding: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lib-main {
+    flex: 1;
+    min-width: 0;
+    background-color: var(--lib-bg);
+}
+
+.lib-topbar {
+    height: 62px;
+    padding: 0 1.5rem;
+    background-color: var(--lib-surface);
+    border-bottom: 1px solid var(--lib-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lib-topbar-toggle,
+.lib-topbar-icon-btn {
+    color: var(--lib-text);
+    border: 1px solid var(--lib-border);
+    background-color: var(--lib-surface-subtle);
+    border-radius: 8px;
+}
+
+.lib-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background-color: var(--lib-surface-subtle);
+    color: var(--lib-text);
+    border: 1px solid var(--lib-border);
+}
+
+.lib-page-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    color: var(--lib-secondary);
+    background-color: rgba(40, 120, 240, 0.1);
+}
+
+.lib-panel {
+    background-color: var(--lib-surface);
+    border: 1px solid var(--lib-border);
+    border-radius: 14px;
+    box-shadow: var(--lib-shadow);
+    overflow: hidden;
+}
+
+.lib-panel-border {
+    border-color: var(--lib-border) !important;
+}
+
+.lib-search-icon {
+    background-color: var(--lib-surface-subtle);
+    border-color: var(--lib-border);
+    color: var(--lib-muted);
+}
+
+.lib-search-input {
+    border-color: var(--lib-border);
+    background-color: var(--lib-surface);
+    color: var(--lib-text);
+}
+
+.lib-search-input:focus {
+    box-shadow: none;
+    border-color: var(--lib-secondary);
+}
+
+.lib-count-badge {
+    background-color: var(--lib-surface-subtle);
+    color: var(--lib-muted);
+    font-weight: 500;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+}
+
+.lib-table thead th {
+    background-color: var(--lib-surface-subtle);
+    color: var(--lib-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--lib-border);
+    padding: 0.85rem 1rem;
+}
+
+.lib-table tbody td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--lib-border);
+    color: var(--lib-text);
+    font-size: 0.92rem;
+}
+
+.lib-table tbody tr:hover {
+    background-color: var(--lib-surface-subtle);
+}
+
+.lib-cat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--lib-surface-subtle);
+    color: var(--lib-secondary);
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.lib-action-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.lib-modal {
+    background-color: var(--lib-surface);
+    color: var(--lib-text);
+    border: 1px solid var(--lib-border);
+    border-radius: 14px;
+}
+
+.pagination .page-link {
+    color: var(--lib-text);
+    border-color: var(--lib-border);
+    background-color: var(--lib-surface);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--lib-secondary);
+    border-color: var(--lib-secondary);
+    color: #FFFFFF;
+}
