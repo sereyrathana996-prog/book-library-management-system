@@ -710,3 +710,31 @@ body {
     background-color: rgba(220, 38, 38, 0.12);
     color: #B91C1C;
 }
+
+/* --------------------------------------------------------------------------
+   8. Members Status Badges & Detail Card
+   -------------------------------------------------------------------------- */
+.lib-status-suspended {
+    background-color: rgba(245, 158, 11, 0.14);
+    color: #B45309;
+}
+
+.lib-status-inactive {
+    background-color: rgba(100, 116, 139, 0.14);
+    color: #475569;
+}
+
+.lib-detail-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--lib-muted);
+    margin-bottom: 0.25rem;
+}
+
+.lib-detail-value {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--lib-text);
+}
