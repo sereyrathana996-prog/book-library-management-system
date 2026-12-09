@@ -113,6 +113,7 @@ public class CategoryServiceImpl implements CategoryService {
                 .map(this::mapToResponse)
                 .toList();
     }
+    
 
     // FIND CATEGORY BY ID
     private Category findCategoryById(Long id) {

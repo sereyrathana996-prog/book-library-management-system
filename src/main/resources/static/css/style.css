@@ -653,3 +653,60 @@ body {
     border-color: var(--lib-secondary);
     color: #FFFFFF;
 }
+
+/* --------------------------------------------------------------------------
+   7. Books Page Additions (Simple & Neutral)
+   -------------------------------------------------------------------------- */
+.lib-book-cover {
+    width: 38px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--lib-border);
+    background-color: var(--lib-surface-subtle);
+}
+
+.lib-book-cover-placeholder {
+    width: 38px;
+    height: 50px;
+    border-radius: 6px;
+    border: 1px solid var(--lib-border);
+    background-color: var(--lib-surface-subtle);
+    color: var(--lib-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.lib-category-pill {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    background-color: var(--lib-surface-subtle);
+    color: var(--lib-text);
+    border: 1px solid var(--lib-border);
+}
+
+.lib-stock-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.lib-stock-ok {
+    background-color: rgba(22, 163, 74, 0.12);
+    color: #15803D;
+}
+
+.lib-stock-empty {
+    background-color: rgba(220, 38, 38, 0.12);
+    color: #B91C1C;
+}
