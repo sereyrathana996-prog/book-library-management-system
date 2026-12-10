@@ -5,16 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Books Management - Book Library Management System</title>
 
-    <!-- Google Fonts: Poppins & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5 CSS & Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-    <!-- Custom Stylesheet -->
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body class="lib-admin-body">
@@ -49,13 +45,17 @@
                 <i class="bi bi-tag"></i>
                 <span>Categories</span>
             </a>
-            <a class="lib-side-link" href="#" data-coming-soon="Users">
+            <a class="lib-side-link" th:href="@{/members}">
                 <i class="bi bi-people"></i>
-                <span>Users</span>
+                <span>Members</span>
             </a>
             <a class="lib-side-link" href="#" data-coming-soon="Borrowings">
                 <i class="bi bi-arrow-left-right"></i>
                 <span>Borrowings</span>
+            </a>
+            <a class="lib-side-link" href="#" data-coming-soon="Users">
+                <i class="bi bi-person-gear"></i>
+                <span>Users</span>
             </a>
         </nav>
 
@@ -73,7 +73,6 @@
 
     <!-- Main Workspace -->
     <div class="lib-main">
-        <!-- Minimal Top Bar -->
         <header class="lib-topbar">
             <div class="d-flex align-items-center gap-2">
                 <button class="btn lib-topbar-toggle d-lg-none" type="button"
@@ -98,9 +97,7 @@
             </div>
         </header>
 
-        <!-- Page Content -->
         <main class="container-fluid px-3 px-md-4 py-4">
-            <!-- Page Header -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                 <div class="d-flex align-items-center gap-3">
                     <div class="lib-page-icon" aria-hidden="true">
@@ -112,9 +109,9 @@
                     </div>
                 </div>
 
-                <button type="button" id="openAddBookBtn" class="btn lib-btn-primary rounded-3 px-3 py-2">
+                <a th:href="@{/books/new}" class="btn lib-btn-primary rounded-3 px-3 py-2">
                     <i class="bi bi-plus-lg me-1"></i> Add Book
-                </button>
+                </a>
             </div>
 
             <!-- Alert Area -->
@@ -189,121 +186,6 @@
     </div>
 </div>
 
-<!-- Add / Edit Book Modal -->
-<div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="bookModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content lib-modal">
-            <form id="bookForm" novalidate>
-                <div class="modal-header border-bottom-0 pb-1">
-                    <h5 class="modal-title fw-bold" id="bookModalLabel">Add New Book</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <div class="modal-body pt-2">
-                    <input type="hidden" id="bookId">
-
-                    <div id="modalErrorAlert" class="alert alert-danger py-2 small d-none" role="alert"></div>
-
-                    <div class="row g-3">
-                        <div class="col-md-8">
-                            <label for="bookTitle" class="form-label fw-medium">
-                                Title <span class="text-danger">*</span>
-                            </label>
-                            <input type="text" id="bookTitle" class="form-control" maxlength="200"
-                                   placeholder="Enter book title..." required>
-                            <div class="invalid-feedback" id="titleErrorFeedback">Book title is required.</div>
-                        </div>
-
-                        <div class="col-md-4">
-                            <label for="bookIsbn" class="form-label fw-medium">
-                                ISBN <span class="text-danger">*</span>
-                            </label>
-                            <input type="text" id="bookIsbn" class="form-control" maxlength="20"
-                                   placeholder="e.g. 978-0132350884" required>
-                            <div class="invalid-feedback" id="isbnErrorFeedback">ISBN is required.</div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label for="bookAuthor" class="form-label fw-medium">
-                                Author <span class="text-danger">*</span>
-                            </label>
-                            <input type="text" id="bookAuthor" class="form-control" maxlength="150"
-                                   placeholder="Enter author name..." required>
-                            <div class="invalid-feedback" id="authorErrorFeedback">Author is required.</div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label for="bookCategoryId" class="form-label fw-medium">
-                                Category <span class="text-danger">*</span>
-                            </label>
-                            <select id="bookCategoryId" class="form-select" required>
-                                <option value="">Select category...</option>
-                            </select>
-                            <div class="invalid-feedback" id="categoryErrorFeedback">Category is required.</div>
-                        </div>
-
-                        <div class="col-md-4">
-                            <label for="bookTotalCopies" class="form-label fw-medium">
-                                Total Copies <span class="text-danger">*</span>
-                            </label>
-                            <input type="number" id="bookTotalCopies" class="form-control" min="0"
-                                   placeholder="e.g. 10" required>
-                            <div class="invalid-feedback" id="totalCopiesErrorFeedback">Total copies must be 0 or more.</div>
-                        </div>
-
-                        <div class="col-md-4">
-                            <label for="bookPublisher" class="form-label fw-medium">Publisher</label>
-                            <input type="text" id="bookPublisher" class="form-control" maxlength="150"
-                                   placeholder="Optional">
-                        </div>
-
-                        <div class="col-md-4">
-                            <label for="bookPublicationYear" class="form-label fw-medium">Publication Year</label>
-                            <input type="number" id="bookPublicationYear" class="form-control" min="1000" max="2100"
-                                   placeholder="e.g. 2024">
-                        </div>
-
-                        <div class="col-12">
-                            <label for="bookCoverImageUrl" class="form-label fw-medium">Cover Image URL</label>
-                            <input type="url" id="bookCoverImageUrl" class="form-control" maxlength="500"
-                                   placeholder="https://example.com/cover.jpg (optional)">
-                        </div>
-
-                        <div class="col-12">
-                            <label for="bookDescription" class="form-label fw-medium">Description</label>
-                            <textarea id="bookDescription" class="form-control" rows="2" maxlength="1000"
-                                      placeholder="Short summary (optional)..."></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer border-top-0 pt-2">
-                    <button type="button" class="btn btn-light border px-3" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" id="saveBookBtn" class="btn lib-btn-primary px-4">
-                        <i class="bi bi-floppy me-1"></i> Save Book
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<!-- View Book Details Modal -->
-<div class="modal fade" id="viewBookModal" tabindex="-1" aria-labelledby="viewBookModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content lib-modal">
-            <div class="modal-header border-bottom-0 pb-1">
-                <h5 class="modal-title fw-bold" id="viewBookModalLabel">Book Details</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body pt-2" id="viewBookBody"></div>
-            <div class="modal-footer border-top-0 pt-1">
-                <button type="button" class="btn btn-light border px-3" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Delete Confirmation Modal -->
 <div class="modal fade" id="deleteBookModal" tabindex="-1" aria-labelledby="deleteBookModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
@@ -338,7 +220,6 @@
     </div>
 </div>
 
-<!-- Bootstrap 5 JS Bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script th:src="@{/js/main.js}"></script>
 <script th:src="@{/js/books.js}"></script>

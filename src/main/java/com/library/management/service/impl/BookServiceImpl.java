@@ -1,6 +1,7 @@
 package com.library.management.service.impl;
 
-
+import com.library.management.exception.DuplicateResourceException;
+import com.library.management.exception.ResourceNotFoundException;
 import com.library.management.dto.request.BookRequest;
 import com.library.management.dto.response.BookResponse;
 import com.library.management.entity.Book;
@@ -35,12 +36,12 @@ public class BookServiceImpl implements BookService {
 
         // 1. Check duplicate ISBN
         if (bookRepository.existsByIsbn(request.getIsbn())) {
-            throw new RuntimeException("ISBN already exists");
+            throw new DuplicateResourceException("ISBN already exists");
         }
 
         // 2. Find category
         Category category = categoryRepository.findById(request.getCategoryId())
-                .orElseThrow(() -> new RuntimeException("Category not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
 
         // 3. Create Book entity
         Book book = new Book();
@@ -116,9 +117,8 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public BookResponse getBookById(Long id) {
-
         Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Book not found with ID: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found with ID: " + id));
 
         return mapToResponse(book);
     }
@@ -127,26 +127,25 @@ public class BookServiceImpl implements BookService {
     public BookResponse updateBook(Long id, BookRequest request) {
 
         // 1. Find existing book
+        // 1. Find existing book
         Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException(
-                        "Book not found with ID: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found with ID: " + id));
 
         // 2. Check duplicate ISBN
         if (bookRepository.existsByIsbnAndIdNot(request.getIsbn(), id)) {
-            throw new RuntimeException("ISBN already exists");
+            throw new DuplicateResourceException("ISBN already exists");
         }
 
         // 3. Find category
         Category category = categoryRepository.findById(request.getCategoryId())
-                .orElseThrow(() -> new RuntimeException("Category not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
 
         // 4. Calculate borrowed copies
         int borrowedCopies = book.getTotalCopies() - book.getAvailableCopies();
 
         // 5. Validate new total copies
         if (request.getTotalCopies() < borrowedCopies) {
-            throw new RuntimeException(
-                    "Total copies cannot be less than borrowed copies");
+            throw new IllegalArgumentException("Total copies cannot be less than borrowed copies");
         }
 
         // 6. Update book information
@@ -177,10 +176,9 @@ public class BookServiceImpl implements BookService {
     public void deleteBook(Long id) {
 
         // 1. Check whether book exists
+        // 1. Find existing book
         Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException(
-                        "Book not found with ID: " + id));
-
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found with ID: " + id));
         // 2. Delete book
         bookRepository.delete(book);
     }
