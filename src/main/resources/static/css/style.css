@@ -710,4 +710,7 @@ body {
     background-color: rgba(220, 38, 38, 0.12);
     color: #B91C1C;
 }
-
+.lib-status-borrowed {
+    background-color: rgba(40, 120, 240, 0.12);
+    color: #1D64D2;
+}
