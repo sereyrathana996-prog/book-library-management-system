@@ -2,12 +2,16 @@ const BORROWINGS_API = '/api/borrowings';
 
 let currentBorrowing = null;
 let dueDateModalInstance = null;
+let returnModalInstance = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
     dueDateModalInstance = new bootstrap.Modal(document.getElementById('dueDateModal'));
+    returnModalInstance = new bootstrap.Modal(document.getElementById('returnBookModal'));
 
     document.getElementById('openDueDateBtn').addEventListener('click', openDueDateModal);
     document.getElementById('dueDateForm').addEventListener('submit', handleDueDateSubmit);
+    document.getElementById('openReturnBtn').addEventListener('click', openReturnModal);
+    document.getElementById('confirmReturnBtn').addEventListener('click', handleConfirmReturn);
 
     await loadBorrowingDetail();
 });
@@ -23,8 +27,13 @@ async function loadBorrowingDetail() {
         }
 
         currentBorrowing = await response.json();
+
         const openBtn = document.getElementById('openDueDateBtn');
         openBtn.classList.toggle('d-none', currentBorrowing.status !== 'BORROWED');
+
+        const returnBtn = document.getElementById('openReturnBtn');
+        const canReturn = currentBorrowing.status === 'BORROWED' || currentBorrowing.status === 'OVERDUE';
+        returnBtn.classList.toggle('d-none', !canReturn);
 
         const badgeClass = currentBorrowing.status === 'RETURNED'
             ? 'lib-stock-ok'
@@ -152,6 +161,51 @@ async function handleDueDateSubmit(event) {
         modalAlert.classList.remove('d-none');
     } finally {
         saveBtn.disabled = false;
+    }
+}
+
+function openReturnModal() {
+    if (!currentBorrowing) return;
+
+    document.getElementById('returnBookTitle').textContent = currentBorrowing.bookTitle || '—';
+    document.getElementById('returnMemberName').textContent = currentBorrowing.memberName || '—';
+    document.getElementById('returnDueDate').textContent = formatDate(currentBorrowing.dueDate);
+
+    const errAlert = document.getElementById('returnModalErrorAlert');
+    errAlert.classList.add('d-none');
+    errAlert.textContent = '';
+
+    returnModalInstance.show();
+}
+
+async function handleConfirmReturn() {
+    if (!currentBorrowing) return;
+
+    const confirmBtn = document.getElementById('confirmReturnBtn');
+    confirmBtn.disabled = true;
+
+    try {
+        const response = await fetch(`/api/returns/${currentBorrowing.id}`, {
+            method: 'POST'
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            const errAlert = document.getElementById('returnModalErrorAlert');
+            errAlert.textContent = errorData.message || 'Could not return book.';
+            errAlert.classList.remove('d-none');
+            return;
+        }
+
+        returnModalInstance.hide();
+        showPageAlert('Book returned successfully.', 'success');
+        await loadBorrowingDetail();
+    } catch {
+        const errAlert = document.getElementById('returnModalErrorAlert');
+        errAlert.textContent = 'Network error. Please make sure the server is running.';
+        errAlert.classList.remove('d-none');
+    } finally {
+        confirmBtn.disabled = false;
     }
 }
 

@@ -4,9 +4,12 @@ const PAGE_SIZE = 6;
 let allBorrowings = [];
 let currentPage = 1;
 let dueDateModalInstance = null;
+let returnModalInstance = null;
+let returnTargetId = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
     dueDateModalInstance = new bootstrap.Modal(document.getElementById('dueDateModal'));
+    returnModalInstance = new bootstrap.Modal(document.getElementById('returnBookModal'));
     bindEvents();
     showFlashMessage();
     await loadBorrowings();
@@ -14,6 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 function bindEvents() {
     document.getElementById('dueDateForm').addEventListener('submit', handleDueDateSubmit);
+    document.getElementById('confirmReturnBtn').addEventListener('click', handleConfirmReturn);
 
     const searchInput = document.getElementById('searchInput');
     const statusFilter = document.getElementById('statusFilter');
@@ -121,6 +125,7 @@ function renderTable() {
 
     tbody.innerHTML = pageItems.map((item, index) => {
         const isBorrowed = item.status === 'BORROWED';
+        const canReturn = item.status === 'BORROWED' || item.status === 'OVERDUE';
         return `
             <tr>
                 <td class="text-muted">${startIndex + index + 1}</td>
@@ -148,6 +153,13 @@ function renderTable() {
                                 onclick="openDueDateModal(${item.id})">
                             <i class="bi bi-calendar-event"></i>
                         </button>
+                        ${canReturn ? `
+                        <button type="button"
+                                class="btn btn-outline-success btn-sm lib-action-btn"
+                                title="Return Book"
+                                onclick="openReturnModal(${item.id})">
+                            <i class="bi bi-box-arrow-in-left"></i>
+                        </button>` : ''}
                     </div>
                 </td>
             </tr>`;
@@ -277,6 +289,54 @@ async function handleDueDateSubmit(event) {
         modalAlert.classList.remove('d-none');
     } finally {
         saveBtn.disabled = false;
+    }
+}
+
+function openReturnModal(id) {
+    const item = allBorrowings.find((b) => b.id === id);
+    if (!item) return;
+
+    returnTargetId = item.id;
+    document.getElementById('returnBookTitle').textContent = item.bookTitle || '—';
+    document.getElementById('returnMemberName').textContent = item.memberName || '—';
+    document.getElementById('returnDueDate').textContent = formatDate(item.dueDate);
+
+    const errAlert = document.getElementById('returnModalErrorAlert');
+    errAlert.classList.add('d-none');
+    errAlert.textContent = '';
+
+    returnModalInstance.show();
+}
+
+async function handleConfirmReturn() {
+    if (!returnTargetId) return;
+
+    const confirmBtn = document.getElementById('confirmReturnBtn');
+    confirmBtn.disabled = true;
+
+    try {
+        const response = await fetch(`/api/returns/${returnTargetId}`, {
+            method: 'POST'
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            const errAlert = document.getElementById('returnModalErrorAlert');
+            errAlert.textContent = errorData.message || 'Could not return book.';
+            errAlert.classList.remove('d-none');
+            return;
+        }
+
+        returnModalInstance.hide();
+        showPageAlert('Book returned successfully.', 'success');
+        await applyFilters();
+    } catch {
+        const errAlert = document.getElementById('returnModalErrorAlert');
+        errAlert.textContent = 'Network error. Please make sure the server is running.';
+        errAlert.classList.remove('d-none');
+    } finally {
+        confirmBtn.disabled = false;
+        returnTargetId = null;
     }
 }
 
