@@ -6,7 +6,6 @@ import com.library.management.enums.Role;
 import com.library.management.repository.UserRepository;
 import com.library.management.service.UserService;
 
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,9 +20,12 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(UserRepository userRepository) {
+    public UserServiceImpl(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
+
         this.userRepository = userRepository;
-        this.passwordEncoder = new BCryptPasswordEncoder();
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -33,20 +35,17 @@ public class UserServiceImpl implements UserService {
             String rawPassword,
             Role role) {
 
-        // Check duplicate email
         if (userRepository.existsByEmail(email)) {
             throw new IllegalArgumentException(
                 "Email already exists."
             );
         }
 
-        // Create User entity
         User user = new User();
 
         user.setFullName(fullName);
         user.setEmail(email);
 
-        // Encrypt password
         user.setPassword(
             passwordEncoder.encode(rawPassword)
         );
@@ -54,7 +53,6 @@ public class UserServiceImpl implements UserService {
         user.setRole(role);
         user.setEnabled(true);
 
-        // Set timestamps
         LocalDateTime now = LocalDateTime.now();
 
         user.setCreatedAt(now);
