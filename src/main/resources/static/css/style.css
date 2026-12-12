@@ -714,3 +714,206 @@ body {
     background-color: rgba(40, 120, 240, 0.12);
     color: #1D64D2;
 }
+
+/* --------------------------------------------------------------------------
+   9. Auth Pages (Split-Screen Login & Register)
+   -------------------------------------------------------------------------- */
+.lib-auth-body {
+    background-color: var(--lib-surface);
+    min-height: 100vh;
+}
+
+.lib-auth-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.lib-auth-form-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.75rem 2rem;
+    background-color: var(--lib-surface);
+}
+
+.lib-auth-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.lib-auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.lib-auth-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    color: var(--lib-secondary);
+    line-height: 1;
+}
+
+.lib-auth-brand-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--lib-text);
+    letter-spacing: -0.02em;
+}
+
+.lib-auth-form-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto;
+}
+
+.lib-auth-heading {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--lib-text);
+    letter-spacing: -0.02em;
+}
+
+.lib-auth-subheading {
+    font-size: 0.92rem;
+    color: var(--lib-muted);
+    line-height: 1.5;
+}
+
+.lib-auth-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--lib-text);
+    margin-bottom: 0.4rem;
+}
+
+.lib-auth-input {
+    padding: 0.72rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid rgba(20, 36, 61, 0.16);
+    background-color: var(--lib-surface);
+    color: var(--lib-text);
+    font-size: 0.94rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .lib-auth-input {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.lib-auth-input:focus {
+    background-color: var(--lib-surface);
+    color: var(--lib-text);
+    border-color: var(--lib-secondary);
+    box-shadow: 0 0 0 0.2rem rgba(40, 120, 240, 0.15);
+}
+
+.lib-password-field {
+    position: relative;
+}
+
+.lib-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.65rem;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--lib-muted);
+    padding: 0.25rem 0.4rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.lib-password-toggle:hover {
+    color: var(--lib-text);
+}
+
+.lib-password-field ~ .invalid-feedback {
+    display: none;
+}
+
+.lib-password-field.has-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+.lib-auth-submit {
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    background-color: #1F579C;
+    border-color: #1F579C;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.96rem;
+    box-shadow: 0 6px 16px rgba(31, 87, 156, 0.24);
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.lib-auth-submit:hover,
+.lib-auth-submit:focus {
+    background-color: var(--lib-primary);
+    border-color: var(--lib-primary);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(20, 36, 61, 0.28);
+}
+
+.lib-auth-link {
+    color: var(--lib-secondary);
+}
+
+.lib-auth-link:hover {
+    color: var(--lib-secondary-hover);
+    text-decoration: underline !important;
+}
+
+.lib-auth-link-muted {
+    color: var(--lib-muted);
+}
+
+.lib-auth-link-muted:hover {
+    color: var(--lib-secondary);
+}
+
+.lib-auth-footer {
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.lib-auth-visual {
+    flex: 1;
+    position: relative;
+    background-color: var(--lib-primary);
+    background-image: url('/images/auth-library.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.lib-auth-visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 36, 61, 0.1) 0%,
+        rgba(20, 36, 61, 0.35) 100%
+    );
+}
+
+@media (max-width: 575.98px) {
+    .lib-auth-form-panel {
+        padding: 1.25rem 1.25rem;
+    }
+
+    .lib-auth-heading {
+        font-size: 1.55rem;
+    }
+}

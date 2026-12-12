@@ -1,5 +1,92 @@
+/**
+ * Shared authentication session manager & JWT fetch interceptor.
+ * Installed immediately so page scripts calling /api/** automatically include the Bearer token.
+ */
+(function initAuthInterceptor() {
+    const AUTH_KEY = 'lib-auth-session';
+
+    const LibAuth = {
+        getSession() {
+            const raw = localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY);
+            if (!raw) return null;
+            try {
+                return JSON.parse(raw);
+            } catch {
+                return null;
+            }
+        },
+        getToken() {
+            return this.getSession()?.token || null;
+        },
+        setSession(data, remember = true) {
+            this.clearSession();
+            const payload = JSON.stringify({
+                token: data.token,
+                tokenType: data.tokenType || 'Bearer',
+                email: data.email,
+                fullName: data.fullName,
+                role: data.role
+            });
+            if (remember) {
+                localStorage.setItem(AUTH_KEY, payload);
+            } else {
+                sessionStorage.setItem(AUTH_KEY, payload);
+            }
+        },
+        clearSession() {
+            localStorage.removeItem(AUTH_KEY);
+            sessionStorage.removeItem(AUTH_KEY);
+        },
+        logout(redirectToLogin = true) {
+            this.clearSession();
+            if (redirectToLogin) {
+                sessionStorage.setItem('libAuthFlash', JSON.stringify({
+                    type: 'info',
+                    message: 'You have been logged out.'
+                }));
+                window.location.href = '/login';
+            }
+        }
+    };
+
+    window.LibAuth = LibAuth;
+
+    const nativeFetch = window.fetch.bind(window);
+    window.fetch = async (input, init = {}) => {
+        const url = typeof input === 'string' ? input : input?.url || '';
+        const isApiCall = url.startsWith('/api/') || url.includes(`${window.location.origin}/api/`);
+        const isAuthEndpoint = url.includes('/api/auth/');
+
+        const token = LibAuth.getToken();
+        if (isApiCall && !isAuthEndpoint && token) {
+            const headers = new Headers(init.headers || (input instanceof Request ? input.headers : undefined));
+            if (!headers.has('Authorization')) {
+                headers.set('Authorization', `Bearer ${token}`);
+            }
+            init = { ...init, headers };
+        }
+
+        const response = await nativeFetch(input, init);
+
+        if (isApiCall && !isAuthEndpoint && (response.status === 401 || (response.status === 403 && !token))) {
+            const currentPath = window.location.pathname;
+            if (currentPath !== '/login' && currentPath !== '/register') {
+                LibAuth.clearSession();
+                sessionStorage.setItem('libAuthFlash', JSON.stringify({
+                    type: 'warning',
+                    message: 'Please log in to continue.'
+                }));
+                window.location.href = `/login?next=${encodeURIComponent(currentPath + window.location.search)}`;
+            }
+        }
+
+        return response;
+    };
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
+    initAuthUi();
     initComingSoonLinks();
 });
 
@@ -34,6 +121,50 @@ function applyTheme(theme, iconElement) {
         iconElement.classList.remove('bi-moon-stars-fill');
         iconElement.classList.add('bi-sun-fill');
     }
+}
+
+/**
+ * Updates navbar/topbar user state and binds all Logout triggers.
+ */
+function initAuthUi() {
+    const session = window.LibAuth?.getSession();
+
+    const navLoginBtn = document.getElementById('navLoginBtn');
+    const navRegisterBtn = document.getElementById('navRegisterBtn');
+    const navLogoutBtn = document.getElementById('navLogoutBtn');
+    const navUserBadge = document.getElementById('navUserBadge');
+    const navUserName = document.getElementById('navUserName');
+
+    if (session) {
+        if (navLoginBtn) navLoginBtn.classList.add('d-none');
+        if (navRegisterBtn) navRegisterBtn.classList.add('d-none');
+        if (navLogoutBtn) navLogoutBtn.classList.remove('d-none');
+        if (navUserBadge) {
+            navUserBadge.classList.remove('d-none');
+            navUserBadge.classList.add('d-inline-flex');
+        }
+        if (navUserName) navUserName.textContent = session.fullName || session.email;
+
+        document.querySelectorAll('.lib-user-pill span').forEach((el) => {
+            el.textContent = session.fullName || session.email;
+        });
+    } else {
+        if (navLoginBtn) navLoginBtn.classList.remove('d-none');
+        if (navRegisterBtn) navRegisterBtn.classList.remove('d-none');
+        if (navLogoutBtn) navLogoutBtn.classList.add('d-none');
+        if (navUserBadge) {
+            navUserBadge.classList.remove('d-inline-flex');
+            navUserBadge.classList.add('d-none');
+        }
+    }
+
+    document.querySelectorAll('[data-logout], a[href="#logout"]').forEach((link) => {
+        link.removeAttribute('data-coming-soon');
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            window.LibAuth?.logout(true);
+        });
+    });
 }
 
 /**
