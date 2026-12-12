@@ -10,6 +10,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -25,6 +26,7 @@ public class CategoryController {
 
     // CREATE CATEGORY
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<CategoryResponse> createCategory(
             @Valid @RequestBody CategoryRequest request) {
 
@@ -36,6 +38,7 @@ public class CategoryController {
 
     // GET ALL CATEGORIES
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN', 'MEMBER')")
     public ResponseEntity<List<CategoryResponse>> getAllCategories() {
 
         return ResponseEntity.ok(categoryService.getAllCategories());
@@ -43,6 +46,7 @@ public class CategoryController {
 
     // GET CATEGORY BY ID
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN', 'MEMBER')")
     public ResponseEntity<CategoryResponse> getCategoryById(
             @PathVariable Long id) {
 
@@ -51,6 +55,7 @@ public class CategoryController {
 
     // UPDATE CATEGORY
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<CategoryResponse> updateCategory(
             @PathVariable Long id,
             @Valid @RequestBody CategoryRequest request) {
@@ -62,6 +67,7 @@ public class CategoryController {
 
     // DELETE CATEGORY
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteCategory(
             @PathVariable Long id) {
 
@@ -72,6 +78,7 @@ public class CategoryController {
 
     // SEARCH CATEGORY
     @GetMapping("/search")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN', 'MEMBER')")
     public ResponseEntity<List<CategoryResponse>> searchCategories(
             @RequestParam String keyword) {
 

@@ -8,6 +8,7 @@ import com.library.management.service.MemberService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -24,6 +25,7 @@ public class MemberController {
 
     // Create member
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<MemberResponse> createMember(
             @RequestBody MemberRequest request) {
 
@@ -34,6 +36,7 @@ public class MemberController {
 
     // Get all members
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<List<MemberResponse>> getAllMembers() {
 
         return ResponseEntity.ok(
@@ -43,6 +46,7 @@ public class MemberController {
 
     // Get member by ID
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<MemberResponse> getMemberById(
             @PathVariable Long id) {
 
@@ -53,6 +57,7 @@ public class MemberController {
 
     // Update member
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<MemberResponse> updateMember(
             @PathVariable Long id,
             @RequestBody MemberRequest request) {
@@ -64,6 +69,7 @@ public class MemberController {
 
     // Delete member
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteMember(
             @PathVariable Long id) {
 
@@ -74,6 +80,7 @@ public class MemberController {
 
     // Search members
     @GetMapping("/search")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<List<MemberResponse>> searchMembers(
             @RequestParam String keyword) {
 

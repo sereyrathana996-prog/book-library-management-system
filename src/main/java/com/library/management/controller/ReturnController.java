@@ -6,6 +6,7 @@ import com.library.management.dto.response.BorrowingResponse;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 @RestController
 @RequestMapping("/api/returns")
@@ -20,6 +21,7 @@ public class ReturnController {
 
     // Return a borrowed book
     @PostMapping("/{borrowingId}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<BorrowingResponse> returnBook(
             @PathVariable Long borrowingId) {
 

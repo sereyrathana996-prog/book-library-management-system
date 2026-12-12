@@ -8,6 +8,7 @@ import com.library.management.dto.response.BorrowingResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -24,6 +25,7 @@ public class BorrowingController {
 
     // Create borrowing
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<BorrowingResponse> createBorrowing(
             @RequestBody BorrowingRequest request) {
 
@@ -36,6 +38,7 @@ public class BorrowingController {
 
     // Get all borrowings
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<List<BorrowingResponse>> getAllBorrowings() {
 
         return ResponseEntity.ok(
@@ -45,6 +48,7 @@ public class BorrowingController {
 
     // Get borrowing by ID
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<BorrowingResponse> getBorrowingById(
             @PathVariable Long id) {
 
@@ -55,6 +59,7 @@ public class BorrowingController {
 
     // Get borrowings by member
     @GetMapping("/member/{memberId}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<List<BorrowingResponse>> getBorrowingsByMember(
             @PathVariable Long memberId) {
 
@@ -65,6 +70,7 @@ public class BorrowingController {
 
     // Get borrowings by book
     @GetMapping("/book/{bookId}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<List<BorrowingResponse>> getBorrowingsByBook(
             @PathVariable Long bookId) {
 
@@ -75,6 +81,7 @@ public class BorrowingController {
 
     // Search borrowings
     @GetMapping("/search")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<List<BorrowingResponse>> searchBorrowings(
             @RequestParam String keyword) {
 
@@ -85,6 +92,7 @@ public class BorrowingController {
 
     // Filter by status
     @GetMapping("/status/{status}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<List<BorrowingResponse>> getBorrowingsByStatus(
             @PathVariable String status) {
 
@@ -95,6 +103,7 @@ public class BorrowingController {
 
     // Update borrowing due date
     @PutMapping("/{id}/due-date")
+    @PreAuthorize("hasAnyRole('ADMIN', 'LIBRARIAN')")
     public ResponseEntity<BorrowingResponse> updateDueDate(
             @PathVariable Long id,
             @RequestBody BorrowingRequest request) {
